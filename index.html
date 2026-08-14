@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fff4dc" />
+    <title>狄狄的小 Moment</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="invite-screen">
+      <div class="pixel-sparkle sparkle-one" aria-hidden="true"></div>
+      <div class="pixel-sparkle sparkle-two" aria-hidden="true"></div>
+
+      <section class="invite-card" aria-labelledby="invite-title">
+        <p class="tiny-mark" aria-hidden="true">♥</p>
+        <h1 id="invite-title"><strong>狄狄</strong>想约你嗦顿面</h1>
+        <p class="intro">准备了一个小 Moment</p>
+
+        <button
+          class="envelope-button"
+          id="open-envelope"
+          type="button"
+          aria-expanded="false"
+          aria-controls="letter-message"
+        >
+          <span class="envelope" aria-hidden="true">
+            <span class="envelope-back"></span>
+            <span class="letter">
+              <span class="letter-heart">♥</span>
+              <span class="letter-line"></span>
+              <span class="letter-line short"></span>
+            </span>
+            <span class="envelope-front"></span>
+            <span class="envelope-flap"></span>
+            <span class="pixel-heart">♥</span>
+          </span>
+          <span class="tap-label">
+            <span class="cursor-hand" aria-hidden="true">☝</span>
+            <span class="tap-text">轻触打开</span>
+          </span>
+        </button>
+
+        <div class="letter-message" id="letter-message" aria-live="polite" hidden>
+          <div class="question-stage" id="question-stage">
+            <p class="question-copy">周末一起去吃面吗？</p>
+            <span class="signature">— 狄狄</span>
+
+            <div class="answer-zone" id="answer-zone">
+              <button class="choice-button yes-button" id="yes-button" type="button">
+                愿意呀 ♥
+              </button>
+              <button class="choice-button no-button" id="no-button" type="button">
+                不愿意
+              </button>
+            </div>
+            <p class="playful-note" id="playful-note" aria-live="polite">
+              请认真选择噢
+            </p>
+          </div>
+
+          <div class="accepted-stage" id="accepted-stage" hidden>
+            <div class="mini-noodle" aria-hidden="true">
+              <span class="noodle-steam steam-one"></span>
+              <span class="noodle-steam steam-two"></span>
+              <span class="noodle-bowl">≋≋≋</span>
+            </div>
+            <h2>好耶！</h2>
+            <p>狄狄带你吃什么面？</p>
+            <button class="next-hint" id="start-noodle-choice" type="button">
+              下一步 · 挑一碗面
+            </button>
+          </div>
+
+          <div class="noodle-stage" id="noodle-stage" hidden>
+            <p class="step-count">01 / 03</p>
+            <h2>狄狄带你吃什么面？</h2>
+            <p class="stage-tip">点一点，挑你最想吃的那碗</p>
+
+            <div class="noodle-grid" role="radiogroup" aria-label="选择想吃的面">
+              <button class="noodle-option mapo featured" type="button" role="radio" aria-checked="false" data-noodle="麻婆豆腐面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>麻婆豆腐面</span>
+              </button>
+              <button class="noodle-option spicy" type="button" role="radio" aria-checked="false" data-noodle="重庆小面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>重庆小面</span>
+              </button>
+              <button class="noodle-option beef" type="button" role="radio" aria-checked="false" data-noodle="兰州牛肉面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>兰州牛肉面</span>
+              </button>
+              <button class="noodle-option sesame" type="button" role="radio" aria-checked="false" data-noodle="武汉热干面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>武汉热干面</span>
+              </button>
+              <button class="noodle-option tomato" type="button" role="radio" aria-checked="false" data-noodle="番茄鸡蛋面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>番茄鸡蛋面</span>
+              </button>
+              <button class="noodle-option zhajiang" type="button" role="radio" aria-checked="false" data-noodle="老北京炸酱面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>老北京炸酱面</span>
+              </button>
+              <button class="noodle-option tonkotsu" type="button" role="radio" aria-checked="false" data-noodle="豚骨拉面">
+                <span class="noodle-art" aria-hidden="true"><i></i><b>≋≋</b></span>
+                <span>豚骨拉面</span>
+              </button>
+            </div>
+
+            <button class="noodle-next" id="noodle-next" type="button" disabled>
+              请先挑一碗
+            </button>
+          </div>
+
+          <div class="schedule-teaser" id="schedule-teaser" hidden>
+            <p class="step-count">02 / 03</p>
+            <h2 id="chosen-noodle-title">什么时候和狄狄见面？</h2>
+            <p class="stage-tip" id="chosen-noodle-note">选好吃的面，再挑一个刚刚好的时间</p>
+
+            <div class="date-field">
+              <label for="meeting-date">具体日期</label>
+              <input id="meeting-date" type="date" />
+            </div>
+
+            <fieldset class="time-field">
+              <legend>具体时间</legend>
+              <div class="time-grid">
+                <button type="button" class="time-option" data-time="11:30">11:30</button>
+                <button type="button" class="time-option" data-time="12:30">12:30</button>
+                <button type="button" class="time-option" data-time="17:30">17:30</button>
+                <button type="button" class="time-option" data-time="18:30">18:30</button>
+                <button type="button" class="time-option" data-time="19:30">19:30</button>
+                <button type="button" class="time-option" data-time="20:00">20:00</button>
+              </div>
+              <div class="custom-time-field">
+                <label for="custom-time">或者自选时间</label>
+                <input id="custom-time" type="time" step="60" />
+                <small>可以精确选择任意小时和分钟</small>
+              </div>
+            </fieldset>
+
+            <p class="selection-summary" id="time-summary" aria-live="polite">
+              请选择日期和时间
+            </p>
+            <button class="flow-next" id="date-next" type="button" disabled>
+              下一步 · 选地点
+            </button>
+          </div>
+
+          <div class="location-stage" id="location-stage" hidden>
+            <p class="step-count">03 / 03</p>
+            <h2>狄狄想带你去哪里？</h2>
+            <p class="stage-tip">选一个最有感觉的约会场景</p>
+
+            <div class="location-list" role="radiogroup" aria-label="选择约会地点">
+              <button class="location-option" type="button" role="radio" aria-checked="false" data-place="巷子里的小面馆">
+                <span class="place-icon" aria-hidden="true">⌂</span>
+                <span><strong>巷子里的小面馆</strong><small>热气腾腾，安安静静</small></span>
+              </button>
+              <button class="location-option" type="button" role="radio" aria-checked="false" data-place="商场里的暖心面馆">
+                <span class="place-icon" aria-hidden="true">▦</span>
+                <span><strong>商场里的暖心面馆</strong><small>吃完还能一起逛逛</small></span>
+              </button>
+              <button class="location-option" type="button" role="radio" aria-checked="false" data-place="江边或公园附近">
+                <span class="place-icon" aria-hidden="true">≈</span>
+                <span><strong>江边或公园附近</strong><small>吃完面，再慢慢散步</small></span>
+              </button>
+              <button class="location-option" type="button" role="radio" aria-checked="false" data-place="你收藏的那家店">
+                <span class="place-icon" aria-hidden="true">☆</span>
+                <span><strong>你收藏的那家店</strong><small>把想去很久的店打卡</small></span>
+              </button>
+              <button class="location-option surprise" type="button" role="radio" aria-checked="false" data-place="交给狄狄安排">
+                <span class="place-icon" aria-hidden="true">?</span>
+                <span><strong>交给狄狄安排</strong><small>保留一点小惊喜</small></span>
+              </button>
+            </div>
+
+            <button class="flow-next" id="generate-invite" type="button" disabled>
+              生成邀请函
+            </button>
+          </div>
+
+          <div class="final-stage" id="final-stage" hidden>
+            <div class="invitation-poster" id="invitation-poster">
+              <span class="poster-heart heart-left" aria-hidden="true">♥</span>
+              <span class="poster-heart heart-right" aria-hidden="true">♥</span>
+              <p class="poster-label">A LITTLE NOODLE DATE</p>
+              <h2>狄狄的嗦面邀约</h2>
+              <p class="poster-dear">致：我最想约的人</p>
+              <div class="poster-bowl" aria-hidden="true"><span>≋≋≋</span></div>
+              <dl class="poster-details">
+                <div><dt>吃什么</dt><dd id="poster-noodle">—</dd></div>
+                <div><dt>哪一天</dt><dd id="poster-date">—</dd></div>
+                <div><dt>几点见</dt><dd id="poster-time">—</dd></div>
+                <div><dt>去哪里</dt><dd id="poster-place">—</dd></div>
+              </dl>
+              <p class="poster-message">把周末留给一碗面，和两个人 ♥</p>
+              <p class="poster-from">FROM 狄狄</p>
+            </div>
+
+            <div class="copy-panel">
+              <p>把这次选择发给狄狄</p>
+              <button id="copy-result" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7V4h12v14h-3M4 8h12v12H4V8Z" /></svg>
+                复制结果给狄狄
+              </button>
+              <small>复制后粘贴到微信，直接发送给狄狄即可。</small>
+              <span id="copy-status" aria-live="polite"></span>
+            </div>
+
+            <div class="final-actions">
+              <button id="save-invite" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v15H5V3Zm3 0v6h8V3M8 21v-7h8v7" /></svg>
+                保存图片
+              </button>
+              <button id="share-invite" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8M13 7l5 5-5 5M18 12v8H5V4h8" /></svg>
+                分享邀请
+              </button>
+            </div>
+            <p class="share-status" id="share-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">FOR A TINY HAPPY MOMENT</p>
+    </main>
+    <canvas id="invite-canvas" width="1080" height="1440" hidden></canvas>
+    <script src="app.js"></script>
+  </body>
+</html>
